@@ -93,8 +93,8 @@ main:focus{outline:none}
 .puff--3{width:8px;height:8px;right:154px;top:24px;opacity:.5}
 /* one-time reveal (JS adds .js; content is fully visible without it) */
 .js .route:not(.is-in) .stop{opacity:0;transform:translateY(14px)}
-.js .route:not(.is-in) .bus{transform:translateX(-90px)}
-.js .route:not(.is-in) .puff{opacity:0}
+.js .departure:not(.is-in) .bus{transform:translateX(-90px)}
+.js .departure:not(.is-in) .puff{opacity:0}
 .stop{transition:opacity .5s ease,transform .5s ease}
 .stop:nth-child(2){transition-delay:.12s}.stop:nth-child(3){transition-delay:.24s}.stop:nth-child(4){transition-delay:.36s}.stop:nth-child(5){transition-delay:.48s}
 .bus{transition:transform 1.2s cubic-bezier(.3,.1,.3,1) .9s}
@@ -176,7 +176,9 @@ main:focus{outline:none}
   .departure{position:relative;right:auto;top:auto;margin:-6px 0 0 66px;width:180px;height:66px}
   .bus{left:46px;right:auto}
   .puff--1{right:auto;left:26px}.puff--2{right:auto;left:10px}.puff--3{right:auto;left:0}
-  .js .route:not(.is-in) .bus{transform:translateX(-40px)}
+  .js .departure:not(.is-in) .bus{transform:translateX(-40px)}
+  .bus{transition-delay:.1s}
+  .puff{transition-delay:.6s}
 }
 @media (max-width:900px){
   .opening__stage{min-height:0;grid-template-columns:minmax(240px,340px) minmax(0,1fr);padding-top:112px}
@@ -236,9 +238,10 @@ main:focus{outline:none}
   .board__badge{padding:6px 8px}
   .cover{flex-basis:56%}
 }
+html:not(.js) .stop,html:not(.js) .bus,html:not(.js) .puff{transition:none}
 @media (prefers-reduced-motion:reduce){
   .stop,.bus,.puff,.sign{transition:none!important}
   .js .route:not(.is-in) .stop{opacity:1;transform:none}
-  .js .route:not(.is-in) .bus{transform:none}
-  .js .route:not(.is-in) .puff{opacity:1}
+  .js .departure:not(.is-in) .bus{transform:none}
+  .js .departure:not(.is-in) .puff{opacity:1}
 }
